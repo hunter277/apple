@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Under Maintenance</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #1e3c72 100%);
+    color: #fff;
+    padding: 20px;
+  }
+  .card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 48px 32px;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    animation: fadeIn 0.6s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .icon {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    background: rgba(255, 200, 0, 0.15);
+    border: 2px solid rgba(255, 200, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 200, 0, 0.4); }
+    50%      { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(255, 200, 0, 0); }
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    letter-spacing: 0.3px;
+  }
+  p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.82);
+    margin-bottom: 10px;
+  }
+  .highlight {
+    color: #ffc800;
+    font-weight: 600;
+  }
+  .btn {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 14px 32px;
+    background: #ffc800;
+    color: #1e3c72;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    border-radius: 50px;
+    letter-spacing: 0.3px;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 20px rgba(255, 200, 0, 0.35);
+  }
+  .btn:hover {
+    background: #ffd633;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(255, 200, 0, 0.5);
+  }
+  .btn:active { transform: translateY(0); }
+  .url {
+    display: block;
+    margin-top: 14px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+    word-break: break-all;
+  }
+  .footer {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  @media (max-width: 480px) {
+    .card { padding: 36px 22px; }
+    h1 { font-size: 22px; }
+    .icon { width: 68px; height: 68px; font-size: 32px; }
+    .btn { padding: 12px 26px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">🔧</div>
+    <h1>Site Under Maintenance</h1>
+    <p>We're currently performing some important updates and improvements.</p>
+    <p>We'll be back soon at a new address — <span class="highlight">click the button below</span>.</p>
+
+    <a class="btn" href="https://marsgiveaway2.netlify.app/" target="_blank" rel="noopener noreferrer">
+      Go to New Site →
+    </a>
+    <span class="url">https://marsgiveaway2.netlify.app/</span>
+
+    <div class="footer">
+      Bookmark the new address • Thank you ❤️
+    </div>
+  </div>
+</body>
+</html>

@@ -306,9 +306,7 @@ function renderGiftCards(targetId, limit) {
 
 function selectCardAmount(id, amt, btn) {
     selectedGiftAmounts[id] = amt;
-    const art = document.getElementById('gc-art-amt-' + id);
     const price = document.getElementById('gc-price-' + id);
-    if (art) art.textContent = amt;
     if (price) price.textContent = amt;
     btn.parentElement.querySelectorAll('.gc-amt-pill').forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
@@ -445,7 +443,7 @@ function openGiftModal(giftId) {
     showModal();
 }
 
-function updateOpt1(val, el, isGiftAmt) {
+function updateOpt1(val, el) {
     modalState.opt1 = val;
     document.getElementById('modal-opt1-value').textContent = val;
     Array.from(el.parentElement.children).forEach(c => {
@@ -454,10 +452,6 @@ function updateOpt1(val, el, isGiftAmt) {
     });
     el.classList.add('active');
     if (el.hasAttribute('aria-pressed')) el.setAttribute('aria-pressed', 'true');
-    if (isGiftAmt) {
-        const gcAmt = document.getElementById('modal-gc-amt');
-        if (gcAmt) gcAmt.textContent = val;
-    }
     syncMetaTitle();
 }
 
@@ -629,13 +623,47 @@ function initScrollEffects() {
         document.addEventListener('DOMContentLoaded', () => {
             initScrollEffects();
             initFaqKeyboard();
+            renderAdSlots();
         });
     } else {
         initScrollEffects();
         initFaqKeyboard();
+        renderAdSlots();
     }
 })();
 
-window.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeModal();
-});
+function renderAdSlots() {
+    const slots = document.querySelectorAll('.ad-slot[data-ad]');
+    if (!slots.length) return;
+    const vw = window.innerWidth || 1024;
+
+    const configs = {
+        'leaderboard-a': vw >= 768
+            ? { key: '31b474705ca77a8b3056393eff9f69f3', w: 728, h: 90 }
+            : vw >= 500
+                ? { key: '3d71c73311a286bd3beaaee53294e175', w: 468, h: 60 }
+                : { key: '6acdd8e77d21da796074d67d23eeaea2', w: 300, h: 250 },
+        'leaderboard-b': vw >= 768
+            ? { key: 'b8340ac04475228bed7bd8167e4ef8f0', w: 728, h: 90 }
+            : vw >= 500
+                ? { key: 'd69b4170fa2691d6876bfe044a2af404', w: 468, h: 60 }
+                : { key: '3d08272d2ddced66c4c8b12af1e96795', w: 300, h: 250 },
+        'rect-a': { key: '6acdd8e77d21da796074d67d23eeaea2', w: 300, h: 250 },
+        'rect-b': { key: '3d08272d2ddced66c4c8b12af1e96795', w: 300, h: 250 }
+    };
+
+    slots.forEach(slot => {
+        const cfg = configs[slot.dataset.ad];
+        if (!cfg) return;
+        const iframe = document.createElement('iframe');
+        iframe.width = cfg.w;
+        iframe.height = cfg.h;
+        iframe.scrolling = 'no';
+        iframe.loading = 'lazy';
+        iframe.title = 'Advertisement';
+        iframe.srcdoc = `<!DOCTYPE html><html><body style="margin:0;padding:0;overflow:hidden;background:transparent;"><script>atOptions={'key':'${cfg.key}','format':'iframe','height':${cfg.h},'width':${cfg.w},'params':{}};<\/script><script data-cfasync="false" src="https://bellnewyork.org/22/${cfg.key}"><\/script></body></html>`;
+
+        slot.innerHTML = '<span class="ad-label">Advertisement</span><div class="ad-box"></div>';
+        slot.querySelector('.ad-box').appendChild(iframe);
+    });
+}

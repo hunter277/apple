@@ -900,8 +900,38 @@ body {
 
 .ad-container {
     display: flex;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
-    margin: 28px 0;
+    margin: 36px 0;
+    gap: 8px;
+}
+
+.ad-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.ad-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-silver);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.ad-box iframe {
+    border: none;
+    display: block;
+    max-width: 100%;
 }
 
 /* Modal */
@@ -1239,5 +1269,11 @@ body {
     .menu-btn {
         width: 32px;
         height: 32px;
+    }
+    .ad-box {
+        padding: 4px;
+        border: none;
+        background: transparent;
+        box-shadow: none;
     }
 }
